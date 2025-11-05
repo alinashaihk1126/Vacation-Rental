@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vacation Escape - Login</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="top-bar">
+  <div>Phone: +00 1234 567 or Email: <a href="mailto:emailsample@email.com">emailsample@email.com</a></div>
+  <div class="social-icons">
+    <a href="#" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener noreferrer">&#xf09a;</a>
+    <a href="#" aria-label="Twitter" title="Twitter" target="_blank" rel="noopener noreferrer">&#xf099;</a>
+    <a href="#" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener noreferrer">&#xf16d;</a>
+  </div>
+</div>
+
+<header>
+  <div class="logo">Vacation<span>Escape</span></div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="index.html#services">Services</a>
+    <a href="index.html#rooms">Apartment Room</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="login.html" class="active">Login</a>
+    <a href="register.html">Register</a>
+  </nav>
+</header>
+
+<section class="inner-page-content" aria-label="Login Form Section">
+    <h1>Login to Your Account</h1>
+    <div class="form-card">
+        <form onsubmit="handleLogin(event)">
+            <label for="login-email">Email Address</label>
+            <input type="email" id="login-email" name="email" required />
+
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" name="password" required />
+
+            <button type="submit">Log In</button>
+            <p class="small-text">Don't have an account? <a href="register.html">Register here</a></p>
+        </form>
+    </div>
+</section>
+
+<footer>
+  <div class="footer-container">
+    <div class="footer-col">
+      <h3>Vacation Escape</h3>
+      <p>A small river named Duden flows by their place and supplies it with the necessary regelialia.</p>
+      <a href="about.html" style="color:#a3c293; font-weight:600;">Read more &rarr;</a>
+    </div>
+    <div class="footer-col">
+      <h3>Services</h3>
+      <ul>
+        <li><a href="index.html#services">Map Direction</a></li>
+        <li><a href="index.html#services">Accommodation Services</a></li>
+        <li><a href="index.html#services">Great Experience</a></li>
+        <li><a href="index.html#services">Perfect Central Location</a></li>
+      </ul>
+    </div>
+    <div class="footer-col tag-cloud">
+      <h3>Tag cloud</h3>
+      <button>APARTMENT</button>
+      <button>HOME</button>
+      <button>VACATION</button>
+      <button>RENTAL</button>
+      <button>RENT</button>
+      <button>HOUSE</button>
+      <button>PLACE</button>
+      <button>DRINKS</button>
+    </div>
+    <div class="footer-col">
+      <h3>Subscribe</h3>
+      <form class="subscribe-form" onsubmit="handleSubscribe(event)">
+        <input type="email" name="email" placeholder="Enter email address" aria-label="Email address" required />
+        <button type="submit" aria-label="Subscribe"><svg xmlns="http://www.w3.org/2000/svg" fill="white" viewBox="0 0 24 24" width="20" height="20"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button>
+      </form>
+      <div class="footer-social" aria-label="Follow us on social media">
+        <a href="#" aria-label="Follow on Twitter" target="_blank" rel="noopener noreferrer">&#xf099;</a>
+        <a href="#" aria-label="Follow on Facebook" target="_blank" rel="noopener noreferrer">&#xf09a;</a>
+        <a href="#" aria-label="Follow on Instagram" target="_blank" rel="noopener noreferrer">&#xf16d;</a>
+      </div>
+    </div>
+  </div>
+  <div style="background: #1b342b; color: #7bb994; padding: 1rem 0; text-align: center; margin-top: 2rem; font-size: 0.85rem;">
+    &copy; 2025 Vacation Escape. All rights reserved. | Created by Alina Shaikh
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,719 @@
+/* Reset and base */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+body {
+  margin:0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f7faf6;
+  color: #2a3a30;
+  line-height: 1.6;
+  scroll-behavior: smooth;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+button {
+  font-family:inherit;
+}
+/* Top bar */
+.top-bar {
+  background: #1b342b;
+  color: #cfd8d3;
+  font-size: 0.9rem;
+  padding: 0.4rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.top-bar a {
+  color: #7bb994;
+}
+.top-bar .social-icons a {
+  margin-left: 1rem;
+  color: #7bb994;
+  font-size: 1.1rem;
+  transition: color 0.25s ease;
+}
+.top-bar .social-icons a:hover {
+  color: #355e3b;
+}
+/* Header */
+header {
+  position: sticky;
+  top: 0;
+  background: #355E3B;
+  color: white;
+  padding: 1rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  box-shadow: 0 2px 5px rgba(11, 48, 9, 0.2);
+}
+.logo {
+  font-size: 1.9rem;
+  font-weight: 800;
+}
+.logo span {
+  color: #a3c293;
+}
+nav a {
+  margin-left: 2rem;
+  font-weight: 600;
+  color: #d4e9d7;
+  position: relative;
+  transition: color 0.3s ease;
+}
+nav a:hover,
+nav a.active {
+  color: #a3c293;
+}
+nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 3px;
+  background: #a3c293;
+  border-radius: 2px;
+}
+/* Hero section */
+.hero {
+  background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1471&q=80') no-repeat center/cover;
+  color: #eaf0ea;
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 4rem;
+  position: relative;
+}
+.hero::after {
+  content:"";
+  position: absolute;
+  inset:0;
+  background: rgba(53, 94, 59, 0.65);
+  z-index: 0;
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 620px;
+}
+.hero-content small {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  letter-spacing: 1.2px;
+  color: #d2e3cb;
+}
+.hero-content h1 {
+  font-size: 3.5rem;
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 2rem;
+  text-shadow: 2px 2px 6px #23401bcc;
+}
+.hero-content button {
+  background-color: #a3c293;
+  border: none;
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-right: 1rem;
+  color: #23401b;
+  transition: background-color 0.3s ease;
+}
+.hero-content button:hover {
+  background-color: #7bb973;
+}
+.hero-content .btn-outline {
+  background-color: transparent;
+  border: 2px solid #a3c293;
+  color: #d2e3cb;
+}
+.hero-content .btn-outline:hover {
+  background-color: #a3c293;
+  color: #23401b;
+}
+/* Section titles */
+section > h2 {
+  text-align: center;
+  font-size: 2.8rem;
+  margin: 3rem 0 2rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #355E3B;
+}
+
+/* -------------------- ROOM CARD LAYOUT (CUSTOM) -------------------- */
+
+.room-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); 
+  gap: 0; 
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 0 3rem; 
+}
+
+.room-card {
+  box-shadow: none;
+  border-radius: 0; 
+  overflow: hidden;
+  display: flex;
+  min-height: 350px;
+  transition: all 0.3s ease;
+}
+
+/* Image and Info blocks take up half the card width */
+.room-img {
+  width: 50%;
+  height: 100%;
+  object-fit: cover;
+}
+.room-info {
+  width: 50%;
+  padding: 1.8rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: white; 
+  transition: all 0.3s ease;
+}
+
+/* --- CUSTOM LAYOUT RULES (All four cards) --- */
+
+/* ROW 1: Card 1 (Suite) & Card 2 (Standard) -> Image | Description */
+.room-card:nth-child(1),
+.room-card:nth-child(2) {
+    flex-direction: row; 
+}
+
+/* ROW 2: Card 3 (Family) & Card 4 (Deluxe) -> Description | Image */
+.room-card:nth-child(3),
+.room-card:nth-child(4) {
+    flex-direction: row-reverse; 
+}
+
+/* Base room info styling */
+.stars {
+  color: #a3c293;
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+.room-info h3 {
+  margin: 0 0 1rem 0;
+  font-weight: 700;
+  font-size: 1.8rem;
+  color: #355E3B;
+  transition: color 0.3s ease;
+}
+.room-info p {
+  font-size: 0.95rem;
+  margin: 0.25rem 0;
+  color: #55664e;
+  transition: color 0.3s ease;
+}
+.view-btn {
+  margin-top: 1.6rem;
+  align-self: flex-start;
+  background: #a3c293;
+  border: none;
+  color: #23401b;
+  font-weight: 700;
+  padding: 0.6rem 1.6rem;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+.view-btn:hover {
+  background: #7bb973;
+}
+
+/* --- HOVER EFFECT FOR ALL CARDS (White background and text colors are default) --- */
+
+/* Apply ALL hover effects */
+.room-card:hover .room-info {
+    background: #355E3B; /* Darker green theme color on hover */
+}
+.room-card:hover .room-info h3,
+.room-card:hover .room-info p,
+.room-card:hover .stars {
+    color: #d4e9d7; /* Light text color on hover */
+}
+
+.room-card:hover .view-btn {
+    background: white; /* White button on dark background for contrast */
+    color: #355E3B;
+}
+.room-card:hover .view-btn:hover {
+    background: #cfd8d3; 
+}
+
+
+/* -------------------- END ROOM CARD LAYOUT -------------------- */
+
+
+/* Hotels section cards */
+.hotel-section {
+  max-width: 1100px;
+  margin: 0 auto 4rem;
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.hotel-card {
+  background: white;
+  box-shadow: 0 6px 14px rgb(53 94 59 / 0.15);
+  border-radius: 10px;
+  width: 320px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.hotel-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+.hotel-content {
+  padding: 1.6rem 1.8rem 2rem;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+.hotel-content h3 {
+  margin: 0 0 0.7rem;
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #355E3B;
+}
+.hotel-content p {
+  color: #55664e;
+  font-size: 0.95rem;
+  flex-grow: 1;
+  margin-bottom: 0.7rem;
+}
+.hotel-content .location {
+  font-style: italic;
+  font-weight: 600;
+  color: #7bb973;
+}
+.hotel-btn {
+  background: #7bb973;
+  border: none;
+  color: white;
+  font-weight: 700;
+  padding: 0.7rem 1.4rem;
+  cursor: pointer;
+  border-radius: 6px;
+  align-self: flex-start;
+  transition: background-color 0.25s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.hotel-btn:hover {
+  background: #5d8853;
+}
+/* What we offer section */
+.offer-section {
+  max-width: 1100px;
+  margin: 4rem auto 6rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  padding: 0 2rem;
+}
+.offer-section img {
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgb(53 94 59 / 0.2);
+}
+.offer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+.offer-list h2 {
+  margin-bottom: 0.3rem;
+  color: #355E3B;
+}
+.offer-section p {
+  color: #55664e;
+  margin-bottom: 2rem;
+}
+.offer-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+/* Icon Styling for Unicode Emojis */
+.offer-icon {
+  background: #a3c293;
+  padding: 0.6rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px; 
+  height: 40px; 
+  font-size: 1.2rem; 
+  color: white;
+}
+.offer-icon svg {
+  display: none; 
+}
+.offer-desc {
+  color: #55664e;
+}
+
+/* Call to action section */
+.cta {
+  background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1470&q=30') center/cover no-repeat;
+  padding: 4rem 2rem;
+  text-align: center;
+  color: white;
+  position: relative;
+}
+.cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(53,94,59,0.7);
+  z-index: 0;
+}
+.cta-content {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.cta-content h2 {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+.cta-content p {
+  font-size:1.1rem;
+  margin-bottom: 2rem;
+  font-weight: 500;
+}
+.cta-content button {
+  background: #a3c293;
+  border: none;
+  color: #23401b;
+  font-weight: 700;
+  padding: 0.85rem 2.5rem;
+  margin: 0 0.8rem;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.cta-content button:nth-child(2) {
+  background: transparent;
+  border: 2px solid #a3c293;
+  color: #d2e3cb;
+}
+.cta-content button:nth-child(2):hover {
+  background: #a3c293;
+  color: #23401b;
+}
+.cta-content button:hover {
+  background: #7bb973;
+}
+/* Footer */
+footer {
+  background: #23401b;
+  color: #bbcdb6;
+  padding: 3.5rem 3rem 2rem;
+  font-size: 0.9rem;
+}
+.footer-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: space-between;
+}
+.footer-col {
+  flex: 1 1 220px;
+}
+.footer-col h3 {
+  color: #a3c293;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+.footer-col p, .footer-col li {
+  color: #bbcdb6;
+}
+/* Style for contact links in footer */
+.footer-col p a {
+    color: #a3c293;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+.footer-col p a:hover {
+    color: #bbcdb6;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding-left: 0;
+}
+.footer-col ul li {
+  margin-bottom: 0.6rem;
+}
+.footer-col ul li a {
+  color: #bbcdb6;
+  transition: color 0.3s ease;
+}
+.footer-col ul li a:hover {
+  color: #a3c293;
+}
+/* Tag cloud */
+.tag-cloud button {
+  background: #2d4b28;
+  border: none;
+  color: #bbcdb6;
+  margin: 0.3rem 0.4rem 0.3rem 0;
+  padding: 0.3rem 0.8rem;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: default;
+  font-size: 0.8rem;
+}
+/* Subscribe form */
+.subscribe-form {
+  display: flex;
+}
+.subscribe-form input[type="email"] {
+  flex-grow: 1;
+  border: none;
+  padding: 0.5rem 0.8rem;
+  border-radius: 5px 0 0 5px;
+  font-size: 0.95rem;
+}
+.subscribe-form button {
+  background: #a3c293;
+  border: none;
+  color: #23401b;
+  padding: 0 1rem;
+  border-radius: 0 5px 5px 0;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.subscribe-form button:hover {
+  background: #7bb973;
+}
+/* Social footer buttons */
+.footer-social {
+  margin-top: 1rem;
+}
+.footer-social a {
+  color: #bbcdb6;
+  font-size: 1.2rem;
+  margin-right: 1rem;
+  transition: color 0.3s ease;
+}
+.footer-social a:hover {
+  color: #a3c293;
+}
+/* Additional Styles for Inner Pages */
+.inner-page-content {
+    max-width: 900px;
+    margin: 4rem auto;
+    padding: 0 2rem;
+    min-height: 50vh; 
+}
+.inner-page-content h1 {
+    font-size: 2.5rem;
+    color: #355E3B;
+    border-bottom: 3px solid #a3c293;
+    padding-bottom: 0.5rem;
+    margin-bottom: 2rem;
+}
+/* Form Styling */
+.form-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(53, 94, 59, 0.1);
+    max-width: 400px;
+    margin: 0 auto;
+}
+.form-card label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #355E3B;
+}
+.form-card input[type="text"],
+.form-card input[type="email"],
+.form-card input[type="password"] {
+    width: 100%;
+    padding: 0.75rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid #cfd8d3;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+.form-card button {
+    width: 100%;
+    background-color: #a3c293;
+    color: #23401b;
+    border: none;
+    padding: 0.85rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.form-card button:hover {
+    background-color: #7bb973;
+}
+.form-card p.small-text {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
+.form-card p.small-text a {
+    color: #355E3B;
+    font-weight: 600;
+}
+
+
+/* Additional Styles for Inner Pages (Room Detail Page) */
+.room-detail-hero {
+    min-height: 70vh;
+    background: #f0f0f0; 
+    display: flex;
+    padding: 3rem 4rem;
+}
+.room-title-content {
+    flex: 2;
+    padding-right: 3rem;
+}
+.room-title-content h1 {
+    font-size: 5rem;
+    font-weight: 800;
+    margin-top: 1rem;
+    color: #444; 
+    text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.7);
+}
+.room-title-content small {
+    color: #666;
+}
+.room-booking-form-container {
+    flex: 1;
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    height: fit-content;
+}
+.room-booking-form-container h2 {
+    font-size: 1.8rem;
+    color: #355E3B;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+.room-booking-form-container input {
+    width: 100%;
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+    border: none;
+    background: #f2f2f2;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+.room-booking-form-container .input-group {
+    display: flex;
+    gap: 1rem;
+}
+.room-booking-form-container .input-group input {
+    flex: 1;
+}
+.room-booking-form-container button {
+    width: 100%;
+    background-color: #a3c293; 
+    color: #23401b;
+    font-weight: 700;
+    padding: 1rem;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.room-booking-form-container button:hover {
+    background-color: #7bb973;
+}
+
+/* Responsive tweaks */
+@media(max-width: 800px) {
+  .offer-section {
+    grid-template-columns: 1fr;
+    padding: 0 1.2rem;
+  }
+  .hero-content h1 {
+    font-size: 2.4rem;
+  }
+  header {
+    padding: 0.8rem 1.5rem;
+  }
+  nav a {
+    margin-left: 1rem;
+  }
+  
+  /* Mobile: Single Column Layout for Rooms */
+  .room-grid {
+      grid-template-columns: 1fr; 
+      gap: 1.5rem;
+  }
+  .room-card,
+  .room-card:nth-child(1),
+  .room-card:nth-child(2),
+  .room-card:nth-child(3),
+  .room-card:nth-child(4) {
+      flex-direction: column; /* Stack image above info on small screens */
+      min-height: 300px;
+      box-shadow: 0 8px 14px rgb(53 94 59 / 0.15); /* Re-add shadow for stacked cards */
+      border-radius: 10px;
+  }
+  .room-img, .room-info {
+      width: 100%;
+  }
+  .room-img {
+      height: 200px; /* Adjust image height for stacked view */
+  }
+  /* Ensure hover effect looks good on mobile stacked cards too */
+  .room-card:hover {
+      box-shadow: 0 8px 20px rgb(53 94 59 / 0.3); /* Enhanced shadow on hover */
+  }
+
+  .room-detail-hero {
+    flex-direction: column;
+    padding: 2rem 1rem;
+  }
+  .room-title-content {
+    padding-right: 0;
+    margin-bottom: 2rem;
+  }
+  .room-title-content h1 {
+    font-size: 3.5rem;
+  }
+}

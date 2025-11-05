@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vacation Escape - Deluxe Room</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="top-bar">
+  <div>Phone: 7767 941605 or Email: <a href="mailto:vacationescape@email.com">vacationescape@email.com</a></div>
+  <div class="social-icons">
+    <a href="#" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener noreferrer">&#xf09a;</a>
+    <a href="#" aria-label="Twitter" title="Twitter" target="_blank" rel="noopener noreferrer">&#xf099;</a>
+    <a href="#" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener noreferrer">&#xf16d;</a>
+  </div>
+</div>
+
+<header>
+  <div class="logo">Vacation<span>Escape</span></div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="index.html#services">Services</a>
+    <a href="index.html#rooms">Apartment Room</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="login.html">Login</a>
+    <a href="register.html">Register</a>
+  </nav>
+</header>
+
+<section class="room-detail-hero" aria-label="Deluxe Room">
+  <div class="room-title-content">
+    <small>Welcome to Vacation Escape</small>
+    <h1>Deluxe Room</h1>
+    <!-- UNIQUE IMAGE -->
+    <img class="room-detail-image" src="https://imgs.search.brave.com/vmaJe0oloPJUDsrqfegg_x6tdVg_GcZJtprFH4canM8/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/bGFuZG1hcmtsb25k/b24uY28udWsvd3At/Y29udGVudC91cGxv/YWRzLzIwMTgvMDEv/RGVsdXhlLVJvb20t/MS0xLmpwZw" alt="Family Room Interior" />
+    
+    <p style="color:#55664e; margin-top:2rem;">The <b>Deluxe Room</b> is characterized by its contemporary design and high-end finishings. This premium apartment includes a **dedicated workspace** perfect for business travelers and **in-room ironing** to keep you looking sharp.</p>
+    
+    <h3 style="color: #355E3B; margin-top: 2rem;">Room Specifications</h3>
+    <ul style="list-style-type: disc; padding-left: 20px; color: #55664e;">
+        <li><b>Max Guests:</b> 3 Persons</li>
+        <li><b>Total Size:</b> 45 m²</li>
+        <li><b>View:</b> City/Mountain View</li>
+        <li><b>Bed Type:</b> 1 Queen Bed</li>
+        <li><b>Work Area:</b> Dedicated Workspace</li>
+        <li><b>Amenities:</b> In-room Ironing Facility</li>
+    </ul>
+    
+    <div style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid #cfd8d3;">
+        <h2 style="font-size: 2rem; color: #355E3B; text-align: left; margin-bottom: 1rem;">The most recommended vacation rental</h2>
+        <p style="color:#55664e;">A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradisematic country, in which roasted parts of sentences fly into your mouth. Even the all-powerful Pointing has no control of blind text by the name of Lorem Ipsum decided to leave for the far World of Grammar.</p>
+    </div>
+
+  </div>
+  
+  <div class="room-booking-form-container">
+    <h2>Book this room</h2>
+    <form onsubmit="handleBooking(event)">
+      <input type="email" name="email" placeholder="Email" required />
+      <input type="text" name="full-name" placeholder="Full Name" required />
+      <input type="tel" name="phone" placeholder="Phone Number" required />
+      
+      <div class="input-group">
+        <input type="text" name="check-in" placeholder="Check-In" onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'" required />
+        <input type="text" name="check-out" placeholder="Check-Out" onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'" required />
+      </div>
+      
+      <button type="submit">Book and Pay Now</button>
+    </form>
+    
+    <!-- AMENITIES LIST REMOVED FROM HERE -->
+  </div>
+</section>
+
+<!-- NEW SECTION: Full Amenities List, outside the main room-detail-hero block -->
+<section class="room-amenity-list" style="max-width: 1100px; margin: 4rem auto 6rem; padding: 0 2rem;">
+    <h2 style="text-align: center; font-size: 2.8rem; color: #355E3B; margin-bottom: 3rem;">Family Room Amenities</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+        
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <div class="offer-icon" aria-hidden="true">☕</div>
+            <div><strong>Tea Coffee</strong><p class="offer-desc" style="margin:0;">Available in room</p></div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <div class="offer-icon" aria-hidden="true">🚿</div>
+            <div><strong>Hot Showers</strong><p class="offer-desc" style="margin:0;">24-hour instant hot water</p></div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <div class="offer-icon" aria-hidden="true">🧺</div>
+            <div><strong>Laundry</strong><p class="offer-desc" style="margin:0;">Service available upon request</p></div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <div class="offer-icon" aria-hidden="true">❄️</div>
+            <div><strong>Air Conditioning</strong><p class="offer-desc" style="margin:0;">Individual climate control</p></div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <div class="offer-icon" aria-hidden="true">📡</div>
+            <div><strong>Free Wifi</strong><p class="offer-desc" style="margin:0;">High-speed connection</p></div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <div class="offer-icon" aria-hidden="true">🔪</div>
+            <div><strong>Kitchen</strong><p class="offer-desc" style="margin:0;">Basic kitchenette access</p></div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <div class="offer-icon" aria-hidden="true">👔</div>
+            <div><strong>Ironing</strong><p class="offer-desc" style="margin:0;">Iron and board provided</p></div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <div class="offer-icon" aria-hidden="true">🔒</div>
+            <div><strong>Secure Lockers</strong><p class="offer-desc" style="margin:0;">Available for valuables</p></div>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+  <div class="footer-container">
+    <div class="footer-col">
+      <h3>Vacation Escape</h3>
+      <p>A small river named Duden flows by their place and supplies it with the necessary regelialia.</p>
+      <a href="about.html" style="color:#a3c293; font-weight:600;">Read more &rarr;</a>
+    </div>
+    <div class="footer-col">
+      <h3>Services</h3>
+      <ul>
+        <li><a href="index.html#services">Map Direction</a></li>
+        <li><a href="index.html#services">Accommodation Services</a></li>
+        <li><a href="index.html#services">Great Experience</a></li>
+        <li><a href="index.html#services">Perfect Central Location</a></li>
+      </ul>
+    </div>
+    <div class="footer-col tag-cloud">
+      <h3>Tag cloud</h3>
+      <button>APARTMENT</button>
+      <button>HOME</button>
+      <button>VACATION</button>
+      <button>RENTAL</button>
+      <button>RENT</button>
+      <button>HOUSE</button>
+      <button>PLACE</button>
+      <button>DRINKS</button>
+    </div>
+    <div class="footer-col">
+      <h3>Contact Info</h3>
+      <p>Email: <a href="mailto:vacationescape@email.com">vacationescape@email.com</a></p>
+      <p>Phone: <a href="tel:7767941605">7767 941605</a></p>
+      <br>
+      <h3>Subscribe</h3>
+      <form class="subscribe-form" onsubmit="handleSubscribe(event)">
+        <input type="email" name="email" placeholder="Enter email address" aria-label="Email address" required />
+        <button type="submit" aria-label="Subscribe"><svg xmlns="http://www.w3.org/2000/svg" fill="white" viewBox="0 0 24 24" width="20" height="20"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button>
+      </form>
+      <div class="footer-social" aria-label="Follow us on social media">
+        <a href="#" aria-label="Follow on Twitter" target="_blank" rel="noopener noreferrer">&#xf099;</a>
+        <a href="#" aria-label="Follow on Facebook" target="_blank" rel="noopener noreferrer">&#xf09a;</a>
+        <a href="#" aria-label="Follow on Instagram" target="_blank" rel="noopener noreferrer">&#xf16d;</a>
+      </div>
+    </div>
+  </div>
+  <div style="background: #1b342b; color: #7bb994; padding: 1rem 0; text-align: center; margin-top: 2rem; font-size: 0.85rem;">
+    &copy; 2025 Vacation Escape. All rights reserved. | Created by Alina Shaikh
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
+Please send the code for the **Deluxe Room Detail Page** next!
